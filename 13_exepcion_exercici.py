@@ -77,5 +77,15 @@ def validar_temperatura(textos):
         return temperatura
             
 def filtar_temperatura(textos):
+    valid = []
+    rebutja = 0
+    for text in textos:
+        try:
+            temperatura = validar_temperatura(textos)
+        except ValueError:
+            rebutja = rebutja + 1
+        else:
+            valid.append(temperatura)
+    return valid, rebutja
     
     
